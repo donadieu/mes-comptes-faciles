@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="fr-FR"><head>
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#092333">
-<link rel="icon" type="image/png" href="./icon-192.png"><meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mes Comptes Faciles 1.1</title><style>
+<html lang="fr-FR"><head><meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mes Comptes Faciles 1.1</title><style>
 :root{font-family:system-ui,Segoe UI,sans-serif;color:#eaf2ff;background:#101827}*{box-sizing:border-box}body{margin:0}header{background:#1b304d;padding:22px max(4%,calc((100% - 1200px)/2))}h1{margin:0}nav{display:flex;flex-wrap:wrap;gap:8px;padding:15px 4%;max-width:1300px;margin:auto}button{border:0;border-radius:9px;padding:11px 14px;background:#2878e9;color:white;font-weight:700;cursor:pointer}button.active{background:#139b85;outline:2px solid white}button.secondary{background:#365373}button.danger{background:#9e334c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd45e}main{max-width:1200px;margin:auto;padding:0 4% 50px}.panel{border:1px solid #45617f;border-radius:14px;background:#203653;padding:20px;margin:0 0 18px}.soft{background:#294562}p,li{line-height:1.6}.muted{color:#d0def0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;align-items:end}label{display:block;font-size:14px;line-height:1.5}input,select{display:block;width:100%;padding:11px;margin-top:6px;border-radius:8px;border:1px solid #829ab5;background:#102239;color:white;font:inherit}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:11px;text-align:left;border-bottom:1px solid #4c6682}th{background:#2b4769}td:last-child{text-align:right}.scroll{overflow:auto}.hidden{display:none!important}.positive{color:#9df0c8}.negative{color:#ffb0b0}.account{border:1px solid #6685a4;border-radius:12px;padding:16px;margin:15px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.step{background:#294562;border-radius:10px;padding:15px}.step b{display:block;margin-bottom:8px}.badge{background:#d5edff;color:#12324d;border-radius:50%;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:6px}.status{color:#b6ffdd;min-height:22px}details{margin-top:18px}summary{cursor:pointer;font-weight:700;padding:10px}input[type=checkbox]{width:22px;height:22px;accent-color:#20ba96;margin:auto}small{color:#d4e4f4}@media(max-width:700px){th,td{font-size:13px;padding:8px}}
 
 /* Échéancier : champs alignés, y compris sur écran étroit */
@@ -209,7 +206,13 @@ body.app-contrast .panel,body.app-contrast button,body.app-contrast input{border
 </style><style>
 #mcfCommonDialog{border:1px solid #47647c;border-radius:20px;background:#142638;color:#f3f8ff;max-width:min(92vw,520px);width:100%;padding:28px;box-shadow:0 28px 90px #0009}#mcfCommonDialog::backdrop{background:#030b17b8;backdrop-filter:blur(5px)}#mcfCommonDialog h2{margin:0 0 12px;font-size:1.4rem}#mcfCommonDialog p{line-height:1.6;white-space:pre-wrap}#mcfCommonDialog input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #6b879c;background:#091a2a;color:white;margin:12px 0}#mcfCommonDialog .mcf-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}#mcfCommonDialog button{min-height:42px;border-radius:10px;padding:10px 18px}#mcfCommonDialog .mcf-dialog-primary{background:#287bd2;color:white}#mcfCommonDialog .mcf-dialog-danger{background:#a63b51;color:white}
 </style>
-</head><body><header><h1>💙 Mes Comptes Faciles <small>Version 1.1</small></h1><p>Je prépare mes dépenses, puis je vérifie ce qui a été payé.</p></header><nav id="nav"><div class="nav-utilities"><button aria-pressed="false" id="privacyToggle" type="button">👁 Masquer les montants</button><button aria-pressed="false" id="contrastToggle" type="button">◐ Contraste renforcé</button></div><button class="active" data-view="home" type="button">🏠 Accueil</button><button data-view="accounts" type="button">🏦 Mes comptes</button><button data-view="operations" type="button">💶 Opérations ponctuelles</button><button data-view="schedule" type="button">📅 Mon échéancier</button><button data-view="follow" type="button">📋 Mon suivi</button><button data-view="calendar" type="button">🗓️ Calendrier annuel</button><button data-view="savings" type="button">🌱 Mon épargne</button><button data-view="transfers" type="button">🔄 Virements et retraits</button><button data-view="insights" type="button">🧭 Mon cap budget</button><button data-view="categories" type="button">🏷️ Mes catégories</button><button data-view="settings" type="button">⚙️ Réglages</button></nav><main><p class="status" id="notice" role="status"></p>
+<style>
+/* La protection des données apparaît uniquement sur la page Accueil. */
+#mcfBackupReminder{display:none !important}
+body:has(#home:not(.hidden)) #mcfBackupReminder{display:block !important}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+</head><body><header><h1>💙 Mes Comptes Faciles <small>Version 1.1</small></h1><p>Je prépare mes dépenses, puis je vérifie ce qui a été payé.</p></header><nav id="nav"><div class="nav-utilities"><button aria-pressed="false" id="privacyToggle" type="button">👁 Masquer les montants</button><button aria-pressed="false" id="contrastToggle" type="button">◐ Contraste renforcé</button></div><button class="active" data-view="home" type="button">🏠 Accueil</button><button data-view="accounts" type="button">🏦 Mes comptes</button><button data-view="operations" type="button">💶 Opérations ponctuelles</button><button data-view="schedule" type="button">📅 Mon échéancier</button><button data-view="follow" type="button">📋 Mon suivi</button><button data-view="calendar" type="button">🗓️ Calendrier annuel</button><button data-view="savings" type="button">🌱 Mon épargne</button><button data-view="transfers" type="button">🔄 Virements et retraits</button><button data-view="insights" type="button">🧭 Mon cap budget</button><button data-view="categories" type="button">🏷️ Mes catégories</button><button data-view="settings" type="button">⚙️ Réglages</button></nav><main><div id="mcfBackupReminder" role="region" aria-label="Protection de vos données" style="border:2px solid #6fe2c6;background:#153d46;color:white;border-radius:14px;padding:15px;margin:10px 4%;grid-column:1/-1"><strong>🛡️ Protection de vos données</strong><p>Vos saisies sont enregistrées dans ce navigateur, mais peuvent disparaître si ses données sont effacées ou si vous changez d’environnement (Safari, écran d’accueil, Windows). Une copie JSON indépendante est indispensable.</p><p id="mcfSaveIndicator" role="status">Vérification de l’enregistrement…</p><button id="mcfBackupNow" type="button">💾 Sauvegarder mes données dans un fichier JSON</button></div><p class="status" id="notice" role="status"></p>
 <section id="home"><div class="panel home-purpose"><h2>💙 Mes Comptes Faciles : comprendre et mieux gérer mon budget</h2><p><strong>Le but de cette application :</strong> vous accompagner pas à pas pour savoir combien d’argent vous avez, ce que vous devez payer et ce qu’il vous restera, sans avoir besoin de connaître la comptabilité.</p><div class="home-benefits"><div><strong>📘 Je comprends</strong><p>Des explications et des exemples simples pour construire mon budget à mon rythme.</p></div><div><strong>📅 J’anticipe</strong><p>Je prépare les revenus et les dépenses des prochains mois pour repérer les périodes plus difficiles.</p></div><div><strong>🏦 Je suis mes comptes</strong><p>Je retrouve mes opérations comme sur un relevé bancaire et je confirme celles qui ont réellement eu lieu.</p></div><div><strong>🌱 J’avance selon mes moyens</strong><p>Je peux envisager une épargne quand c’est possible, sans obligation ni culpabilité.</p></div></div><p class="home-reassure">💡 <strong>Pas besoin de tout faire d’un coup.</strong> Commencez avec un compte, puis complétez progressivement. Vous pourrez corriger vos saisies. L’application ne se connecte pas à votre banque et ne réalise aucun virement.</p></div><div class="panel"><h2>Bienvenue ! Voici comment utiliser votre outil</h2><p>Pas besoin de connaître la comptabilité. Vous indiquez vous-même les montants : l'application ne se connecte pas à votre banque.</p><div class="steps"><div class="step"><strong>1 · Mes comptes</strong><p>Je crée mon ou mes comptes courants et indique l’argent disponible au départ.</p><button class="secondary" data-view="accounts" type="button">Accéder →</button></div><div class="step"><strong>2 · Mon épargne</strong><p>J’ajoute mes livrets si j’en possède. Je peux aussi passer cette étape.</p><button class="secondary" data-view="savings" type="button">Accéder →</button></div><div class="step"><strong>3 · Mes catégories</strong><p>Je retrouve des catégories déjà proposées, que je peux renommer, compléter ou ignorer.</p><button class="secondary" data-open-categories="true" data-view="settings" type="button">Accéder →</button></div><div class="step"><strong>4 · Mes opérations et échéances</strong><p>Je note mes opérations et prépare les paiements des prochains mois.</p><button class="secondary" data-view="operations" type="button">Accéder →</button></div><div class="step"><strong>5 · Mon suivi</strong><p>Je confirme les opérations réellement effectuées et je consulte mon relevé.</p><button class="secondary" data-view="follow" type="button">Accéder →</button></div></div><p>Vous pouvez corriger une erreur. Les montants prévus ne sont pas automatiquement considérés comme payés.</p><button data-view="accounts">🏦 Commencer avec mes comptes →</button></div></section>
 <section class="hidden" id="accounts"><div class="panel"><h2>🏦 J'ajoute mes comptes</h2><p>Ajoutez vos comptes courants ou joints un par un. Donnez un nom reconnaissable, comme un prénom ou « Compte joint ». Les livrets se créent dans « Mon épargne ».</p><form class="form" id="accountForm"><label>Nom du compte<input name="name" placeholder="Ex. Fabien ou Compte joint" required=""/></label><label>Banque (facultatif)<input name="bank" placeholder="Ex. Ma banque"/></label><label>Argent présent au départ (€)<input inputmode="decimal" name="opening" required="" value="0"/></label><label>Date de ce montant<input aria-describedby="dateHelpFr" lang="fr-FR" name="start" required="" type="date"/></label><button>＋ Ajouter ce compte</button></form></div><div class="panel"><h2>Mes comptes enregistrés</h2><div id="accountList"></div><button data-view="savings">Continuer vers mon épargne →</button></div></section>
 <section class="hidden" id="savings"><div class="panel"><h2>🌱 Mon épargne</h2><p>Créez vos livrets ici, sans enregistrer de versement pour le moment. Vous pouvez en créer plusieurs.</p><form class="form" id="savingForm"><label>Nom du livret<input name="name" placeholder="Ex. Livret A Fabien" required=""/></label><label>Banque (facultatif)<input name="bank"/></label><label>Argent déjà présent (€)<input inputmode="decimal" name="opening" required="" value="0"/></label><label>Date de ce montant<input aria-describedby="dateHelpFr" lang="fr-FR" name="start" required="" type="date"/></label><button>＋ Ajouter ce livret</button></form></div><div class="panel"><h2>🌱 Mes livrets, en un coup d’œil</h2><p>Pour chaque livret, partez de l’argent disponible au début, puis retrouvez les versements, les retraits et ce qu’il reste. Les montants viennent de vos saisies.</p><div id="simpleSavingsList"></div><p class="muted">💙 Les propositions ne sont pas des virements. L’application ne communique pas avec votre banque.</p><button data-view="operations">Continuer vers mes opérations →</button></div><div aria-hidden="true" hidden=""><div id="savingList"></div><div id="savingsProposalList"></div><div id="savingsTransferHistory"></div><div id="savingsByBook"></div></div></section>
@@ -219,21 +222,55 @@ body.app-contrast .panel,body.app-contrast button,body.app-contrast input{border
 <section class="hidden" id="insights"><div class="insights-hero"><span class="schedule-eyebrow">UNE VUE POUR MIEUX ANTICIPER</span><h2>🧭 Mon cap budget</h2><p>Comprenez les prochains mois, repérez les difficultés possibles et avancez à votre rythme. Ce sont des estimations basées uniquement sur vos saisies.</p></div><div class="panel"><div class="insights-toolbar"><label>Compte à examiner<select id="insightAccount"></select></label><label>Année à examiner<input id="insightYear" max="9999" min="1900" type="number"/></label><button id="insightRefresh" type="button">Actualiser mon analyse</button></div><div aria-live="polite" class="insights-metrics" id="insightSummary"></div><h3>📅 Mes douze mois, en un coup d'œil</h3><p class="muted">Revenus et dépenses prévus dans l'échéancier et opérations ponctuelles. Les virements entre vos comptes ne sont pas comptés comme des dépenses.</p><div class="scroll"><table class="insights-table"><thead><tr><th>Mois</th><th>Revenus</th><th>Dépenses</th><th>Différence</th><th>À retenir</th></tr></thead><tbody id="insightRows"></tbody></table></div></div><div class="panel"><h3>💙 Mes repères pour avancer</h3><div aria-live="polite" class="insights-advice" id="insightAdvice"></div><p class="muted">Une estimation n'est pas un solde bancaire. Vérifiez vos relevés, les dépenses oubliées et les dates de paiement. Aucune épargne n'est obligatoire.</p><button data-view="schedule" type="button">✏️ Ajuster mes prévisions →</button></div></section><section class="hidden" id="transfers"><div class="panel"><h2>🌱 Je mets de l’argent de côté, quand je le peux</h2><p>Un virement vers votre livret déplace votre argent entre deux de vos comptes. Ce n’est ni un revenu supplémentaire ni une dépense du foyer.</p><p>💙 <strong>Vous ne pouvez pas épargner ce mois-ci ?</strong> Ce n’est pas grave. Les dépenses indispensables passent d’abord. Vous pouvez revenir ici quand votre budget le permet.</p><div class="follow-help" id="savedProposals"></div><form class="form transfer-form" id="transferForm"><label>Quel mouvement avez-vous effectué ?<select id="transferDirection" name="direction"><option selected="" value="deposit">Verser sur mon épargne</option><option value="withdraw">Retirer de mon épargne vers mon compte courant</option></select></label><label id="transferCurrentField"><span id="transferFromLabel">Compte courant : argent prélevé</span><select id="transferFrom" name="from" required=""></select></label><label id="transferSavingsField"><span id="transferToLabel">Livret d’épargne : argent reçu</span><select id="transferTo" name="to" required=""></select></label><label>Quel montant souhaitez-vous transférer ? (€)<input min="0.01" name="amount" placeholder="Ex. 10,00" required="" step="0.01" type="number"/></label><label>À quelle date avez-vous effectué ce mouvement ?<input aria-describedby="dateHelpFr" lang="fr-FR" name="date" required="" type="date"/></label><button>✅ Enregistrer mon retrait effectué</button></form><div class="follow-help"><h3>📋 Mes virements et mes retraits enregistrés</h3><p>Les mouvements ci-dessous ont été indiqués comme effectués. Vérifiez-les avec vos comptes bancaires réels.</p><div id="transferHistory"></div></div><p class="muted">N’enregistrez le virement qu’une fois effectué sur vos comptes. L’application ne transfère pas réellement d’argent à la banque.</p></div></section><section class="hidden" id="categories"><h2>🏷️ Mes catégories</h2><div class="panel"><h3>🏷️ Mes catégories de dépenses et de revenus</h3><p>Classez vos opérations pour comprendre où va votre argent. Vous pouvez créer vos propres catégories et les modifier sans perdre vos opérations.</p><form class="category-form" id="categoryForm"><label>Nom de la catégorie<input maxlength="60" name="label" placeholder="Ex. Maison, alimentation, loisirs" required=""/></label><label>Catégorie principale (facultatif)<select id="categoryParent" name="parent"><option value="">Aucune : catégorie principale</option></select></label><button type="submit">＋ Ajouter une catégorie</button></form><div class="category-list" id="categoryList"></div></div></section><section class="hidden" id="settings"><div class="page-intro"><h2>⚙️ Mes réglages</h2><p>Personnalisez l'affichage et gérez vos données en toute simplicité. Aucun assistant IA, aucun accès à vos comptes bancaires.</p></div><div aria-label="Rubriques des réglages" class="settings-tabs" role="group"><button class="active" data-settings-tab="accounts" type="button">Mes comptes</button><button data-settings-tab="display" type="button">Affichage</button><button data-settings-tab="data" type="button">Mes données</button><button data-settings-tab="about" type="button">À propos</button></div><div class="panel settings-pane" data-settings-pane="accounts"><h3>🏦 Gérer mes comptes et mes livrets</h3><p>Vous pouvez retrouver vos comptes, corriger leur nom ou leur montant de départ dans les rubriques prévues.</p><div class="settings-actions"><button data-view="accounts" type="button">Mes comptes courants →</button><button class="secondary" data-view="savings" type="button">Mes livrets d'épargne →</button></div><p class="muted">Pour éviter les erreurs, les mouvements enregistrés restent liés aux comptes correspondants.</p></div><div class="panel settings-pane hidden" data-settings-pane="display"><h3>🎨 Apparence et confort</h3><p>Adaptez Mes Comptes Faciles à votre vue. Les réglages sont enregistrés dans ce navigateur.</p><div class="appearance-layout"><div><div class="appearance-field"><strong>Thème</strong><div class="appearance-options"><button data-app-theme="auto" type="button">Automatique</button><button data-app-theme="light" type="button">Clair</button><button data-app-theme="dark" type="button">Sombre</button></div></div><div class="appearance-field"><strong>Taille des textes</strong><div class="appearance-options"><button data-app-size="90" type="button">90 %</button><button data-app-size="100" type="button">100 %</button><button data-app-size="110" type="button">110 %</button><button data-app-size="125" type="button">125 %</button><button data-app-size="150" type="button">150 %</button></div></div><div class="appearance-field"><label for="appCurrency">Devise affichée</label><select id="appCurrency"><option value="EUR">Euro (€)</option><option value="USD">Dollar américain ($)</option><option value="GBP">Livre sterling (£)</option><option value="CHF">Franc suisse (CHF)</option></select><p class="muted">Le symbole et le format changent, sans conversion des montants.</p></div><div class="appearance-field"><label><input id="appPrivacy" type="checkbox"/> Masquer les montants à l'écran</label></div><div class="appearance-field"><label><input id="appContrast" type="checkbox"/> Contraste renforcé</label></div><button class="secondary" id="appAppearanceReset" type="button">Réinitialiser l'apparence</button></div><aside class="appearance-preview"><h4>Aperçu des réglages</h4><p>🏦 Mon compte</p><strong class="appearance-preview-amount" id="appPreviewAmount">1 250,50 €</strong><p class="muted">Montant fictif pour visualiser le format.</p><h4>Raccourcis</h4><p>Ctrl + Maj + M : masquer les montants</p><p>Ctrl + Maj + ↑ / ↓ : agrandir ou réduire le texte</p><p>Ctrl + Maj + 0 : taille normale</p></aside></div></div><div class="panel settings-pane hidden" data-settings-pane="data"><h3>💾 Sauvegarder et retrouver mes données</h3><p>Avant une mise à jour, téléchargez une sauvegarde. Vous pourrez la réimporter si nécessaire.</p><div class="panel" id="backupManager" style="margin-bottom:18px"><h3>🛡️ Mes sauvegardes de sécurité</h3><p>Conservez une copie de vos comptes et opérations. Les copies automatiques restent sur cet appareil : exportez aussi un fichier JSON pour vous protéger en cas de panne ou de changement de navigateur.</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0"><button id="makeSnapshot" type="button">Créer une copie maintenant</button><button id="downloadSnapshot" type="button">Télécharger une sauvegarde JSON</button></div><p id="backupStatus" role="status"></p><div id="backupHistory"></div><p><small>Les copies locales ne sont ni chiffrées ni synchronisées. Ne les utilisez pas sur un ordinateur partagé.</small></p></div><div id="settingsBackupSlot"><div class="panel"><details><summary>⚙️ Sauvegarde et outils de sécurité</summary><p>Les données restent dans ce navigateur. Téléchargez régulièrement une sauvegarde JSON, surtout avant une mise à jour.</p><button id="export">💾 Télécharger ma sauvegarde</button><label>Restaurer une sauvegarde<input accept=".json,application/json" id="import" type="file"/></label><p><button class="danger" id="reset">Effacer toutes mes données</button></p></details></div></div></div><div class="panel settings-pane hidden" data-settings-pane="about"><h3>💙 À propos de Mes Comptes Faciles</h3><p>Cette application vous aide à noter vos revenus, suivre vos dépenses, préparer vos échéances et envisager l'épargne à votre rythme.</p><p><strong>Important :</strong> l'application fonctionne avec les informations que vous saisissez. Elle n'est pas connectée à votre banque, ne réalise aucun virement et ne remplace pas votre relevé bancaire.</p><p>Aucune fonction d'assistance IA n'est intégrée à ces réglages.</p><div class="panel" id="legalInfo" style="margin-top:18px"><h3>🔐 Confidentialité et informations sur l'application</h3><p><strong>Éditeur :</strong> Fabien Applications</p><p><strong>Droits :</strong> © 2026 Fabien Applications. Tous droits réservés sur les éléments originaux de Mes Comptes Faciles, sous réserve des droits de tiers.</p><p><strong>Confidentialité :</strong> cette version HTML conserve les informations saisies dans le stockage local du navigateur. Les sauvegardes JSON sont téléchargées à votre demande. Aucun compte bancaire n'est connecté.</p><p><strong>Attention :</strong> les données stockées localement ne sont pas chiffrées par l'application. Toute personne ayant accès à votre session peut potentiellement y accéder.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button id="showPrivacyPolicy" type="button">Lire la confidentialité</button><button id="showTerms" type="button">Lire les conditions d'utilisation</button></div></div></div></section><p class="muted" id="dateHelpFr" style="font-size:.86rem;margin:8px 0">📅 Dates : jour / mois / année (exemple : 15/03/2027). Selon la langue de votre navigateur, le calendrier de sélection peut s’afficher autrement. Les dates enregistrées restent identiques.</p></main>
 <dialog id="legalDialog" style="max-width:min(660px,92vw);border:1px solid #6b93a5;border-radius:16px;padding:24px;background:#20384e;color:#fff;line-height:1.6"><h3 id="legalDialogTitle"></h3><div id="legalDialogBody"></div><form method="dialog"><button id="closeLegalDialog" type="submit">Fermer</button></form></dialog>
 <dialog id="appActionDialog" class="erase-dialog" aria-labelledby="appActionTitle"><h2 id="appActionTitle">Confirmation</h2><p id="appActionText"></p><label id="appActionLabel" for="appActionInput">Votre réponse</label><input id="appActionInput" autocomplete="off"><div class="erase-actions"><button id="appActionCancel" type="button">Annuler</button><button id="appActionAccept" type="button">Confirmer</button></div></dialog>
-<dialog id="eraseDialog" aria-labelledby="eraseTitle" aria-describedby="eraseDesc" class="erase-dialog"><div class="erase-top"><span class="erase-icon" aria-hidden="true">⚠️</span><div><h2 id="eraseTitle">Effacer toutes mes données ?</h2><p id="eraseDesc">Cette action supprimera les comptes, opérations, échéanciers et autres informations enregistrées dans ce navigateur. Elle est irréversible sans sauvegarde.</p></div></div><label for="erasePhrase">Pour confirmer, saisissez <strong>SUPPRIMER</strong></label><input id="erasePhrase" autocomplete="off" spellcheck="false" placeholder="Saisir SUPPRIMER"><div class="erase-actions"><button type="button" id="eraseCancel">Annuler</button><button type="button" id="eraseConfirm" disabled>Effacer définitivement</button></div></dialog>
+<dialog id="eraseDialog" aria-labelledby="eraseTitle" aria-describedby="eraseDesc" class="erase-dialog"><div class="erase-top"><span class="erase-icon" aria-hidden="true">⚠️</span><div><h2 id="eraseTitle">Effacer toutes mes données ?</h2><p id="eraseDesc">Cette action effacera les comptes, opérations, échéanciers, copies de sécurité locales et préférences de Mes Comptes Faciles sur cet appareil. Les fichiers déjà téléchargés ailleurs ne peuvent pas être effacés par l’application. Elle est irréversible sans sauvegarde.</p></div></div><label for="erasePhrase">Pour confirmer, saisissez <strong>SUPPRIMER</strong></label><input id="erasePhrase" autocomplete="off" spellcheck="false" placeholder="Saisir SUPPRIMER"><div class="erase-actions"><button type="button" id="eraseCancel">Annuler</button><button type="button" id="eraseConfirm" disabled>Effacer définitivement</button></div></dialog>
 <script>
 function modernConfirm(message){return new Promise(resolve=>{const d=$('appActionDialog');$('appActionTitle').textContent='Confirmer cette action';$('appActionText').textContent=message;$('appActionLabel').hidden=true;$('appActionInput').hidden=true;let answered=false;const finish=v=>{if(answered)return;answered=true;d.close();resolve(v)};$('appActionCancel').onclick=()=>finish(false);$('appActionAccept').onclick=()=>finish(true);d.oncancel=async e=>{e.preventDefault();finish(false)};d.showModal()})}
 
 'use strict';
 const KEY='mes-comptes-public-v1', $=id=>document.getElementById(id), today=new Date().toISOString().slice(0,10), monthNow=today.slice(0,7), money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:(window.mcfAppearance?.currency||'EUR')}).format(n), uid=()=>crypto.randomUUID?.()||String(Date.now())+Math.random();
 const fresh=()=>({accounts:[],tx:[],schedules:[],banks:{},cushions:{},goals:[],adSettings:{},categories:[]});
-let db;try{db=JSON.parse(localStorage.getItem(KEY)||'null')||fresh();if(!Array.isArray(db.accounts)||!Array.isArray(db.tx)||!Array.isArray(db.schedules))throw Error('invalid')}catch{db=fresh()}
+let db,loadFailure=false;try{const raw=localStorage.getItem(KEY);db=raw?JSON.parse(raw):fresh();if(!Array.isArray(db.accounts)||!Array.isArray(db.tx)||!Array.isArray(db.schedules))throw Error('Données locales invalides')}catch(e){loadFailure=true;db=fresh();console.error('Chargement des données impossible : aucune réinitialisation automatique',e)}
 db.categories=Array.isArray(db.categories)?db.categories:[];
 const STARTER_CATEGORIES={"Logement": ["Loyer ou crédit", "Énergie", "Eau", "Assurance habitation", "Entretien et travaux"], "Alimentation": ["Courses", "Repas à l’extérieur"], "Transports": ["Carburant", "Assurance véhicule", "Entretien du véhicule", "Transports publics"], "Factures et abonnements": ["Téléphone", "Internet", "Streaming et médias", "Autres abonnements"], "Santé": ["Mutuelle", "Soins et consultations", "Pharmacie"], "Famille": ["Enfants et études", "Animaux", "Cadeaux"], "Vie quotidienne": ["Vêtements", "Équipement de la maison", "Loisirs et sorties", "Vacances"], "Banque et obligations": ["Frais bancaires", "Crédits", "Impôts et taxes"], "Revenus": ["Salaire ou retraite", "Aides et allocations", "Remboursements", "Autres revenus"], "Autres": ["Dons", "Divers"]};
 if(!Array.isArray(db.categories)){db.categories=[]}
-if(db.categories.length===0&&!db.categoryStarterInitialized){for(const [parentName,children] of Object.entries(STARTER_CATEGORIES)){const pid=uid();db.categories.push({id:pid,label:parentName,parent:''});for(const label of children)db.categories.push({id:uid(),label,parent:pid})}db.categoryStarterInitialized=true;save()}
+if(!loadFailure&&db.categories.length===0&&!db.categoryStarterInitialized){for(const [parentName,children] of Object.entries(STARTER_CATEGORIES)){const pid=uid();db.categories.push({id:pid,label:parentName,parent:''});for(const label of children)db.categories.push({id:uid(),label,parent:pid})}db.categoryStarterInitialized=true;save()}
 
-function save(){try{const previous=localStorage.getItem(KEY);if(previous){const day=new Date().toISOString().slice(0,10),last=localStorage.getItem('mcf-backup-day');if(last!==day){const list=JSON.parse(localStorage.getItem('mcf-backups-v1')||'[]');list.unshift({date:new Date().toISOString(),data:previous});localStorage.setItem('mcf-backups-v1',JSON.stringify(list.slice(0,7)));localStorage.setItem('mcf-backup-day',day)}}}catch(e){console.warn('Copie automatique indisponible',e)}localStorage.setItem(KEY,JSON.stringify(db))}function note(t){$('notice').textContent=t;setTimeout(()=>$('notice').textContent='',4500)}function amount(v){const x=Number(String(v).replace(/[\s\u00a0\u202f€]/g,'').replace(',','.'));if(!Number.isFinite(x)||String(v).trim()==='')throw Error('Montant invalide');return Math.round(x*100)/100}function form(f){return Object.fromEntries(new FormData(f))}function name(id){return db.accounts.find(a=>a.id===id)?.name||'Compte supprimé'}function h(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}function btn(text,fn,cls='secondary'){const b=h('button',text,cls);b.type='button';b.onclick=fn;return b}function show(id){document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));render();window.scrollTo(0,0)}document.addEventListener('click',async e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.jump){const target=$(b.dataset.jump);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b))}}});
-async function transact(fn){try{await fn();save();render()}catch(e){await MCFDialog.alert(e.message)}}function option(el,accounts){const old=el.value;el.replaceChildren();for(const a of accounts){const o=document.createElement('option');o.value=a.id;o.textContent=a.name;el.append(o)}if([...el.options].some(o=>o.value===old))el.value=old}
+function save(){
+ if(loadFailure)throw Error('Les anciennes données sont illisibles. Exportez ou récupérez une sauvegarde avant toute modification.');
+ const serialized=JSON.stringify(db),previous=localStorage.getItem(KEY);
+ try{localStorage.setItem(KEY,serialized)}catch(e){throw Error('Enregistrement impossible sur cet appareil. Vos changements ne sont pas sécurisés : exportez une sauvegarde JSON. '+e.message)}
+ try{
+  if(previous!==serialized && (db.accounts.length || db.tx.length || db.schedules.length)){
+   const k='mcf-backups-v1',list=JSON.parse(localStorage.getItem(k)||'[]');
+   if(Array.isArray(list)){
+    if(!list.length || list[0].data!==serialized){
+     list.unshift({date:new Date().toISOString(),data:serialized});
+     localStorage.setItem(k,JSON.stringify(list.slice(0,5)));
+     window.dispatchEvent(new Event('mcf-backups-changed'));
+    }
+   }
+  }
+ }catch(e){console.warn('Copie de secours locale indisponible',e);updateSaveIndicator('⚠️ Enregistré, mais copie de secours locale indisponible. Exportez un JSON.')}
+ try{localStorage.setItem('mcf-last-save',new Date().toISOString())}catch{}
+ if(typeof updateSaveIndicator==='function')updateSaveIndicator('✅ Enregistré sur cet appareil');
+}
+function updateSaveIndicator(message){const el=document.getElementById('mcfSaveIndicator');if(el)el.textContent=message}
+function registerVisibleCopy(){
+ try{
+  const data=localStorage.getItem(KEY);
+  if(!data)return false;
+  const parsed=JSON.parse(data);
+  if(!Array.isArray(parsed.accounts)||!Array.isArray(parsed.tx)||!Array.isArray(parsed.schedules))return false;
+  const key='mcf-backups-v1';const list=JSON.parse(localStorage.getItem(key)||'[]');
+  if(!Array.isArray(list))return false;
+  if(!list.some(item=>item.data===data)){list.unshift({date:new Date().toISOString(),data});localStorage.setItem(key,JSON.stringify(list.slice(0,5)));}
+  window.dispatchEvent(new Event('mcf-backups-changed'));
+  return true;
+ }catch(e){console.warn('Copie locale impossible',e);return false}
+}
+function exportSafeCopy(){const data=localStorage.getItem(KEY);if(!data){updateSaveIndicator('Aucune donnée enregistrée à exporter.');return}const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mes-comptes-securite-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);const localCopyOK=registerVisibleCopy();try{localStorage.setItem('mcf-export-requested','yes')}catch{}if(!localCopyOK)updateSaveIndicator('⚠️ Téléchargement demandé, mais aucune copie locale confirmée.');else updateSaveIndicator('Téléchargement demandé : vérifiez le dossier Téléchargements ou Fichiers.')}
+function note(t){$('notice').textContent=t;setTimeout(()=>$('notice').textContent='',4500)}function amount(v){const x=Number(String(v).replace(/[\s\u00a0\u202f€]/g,'').replace(',','.'));if(!Number.isFinite(x)||String(v).trim()==='')throw Error('Montant invalide');return Math.round(x*100)/100}function form(f){return Object.fromEntries(new FormData(f))}function name(id){return db.accounts.find(a=>a.id===id)?.name||'Compte supprimé'}function h(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}function btn(text,fn,cls='secondary'){const b=h('button',text,cls);b.type='button';b.onclick=fn;return b}function show(id){document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));render();window.scrollTo(0,0)}document.addEventListener('click',async e=>{const b=e.target.closest('[data-view]');if(!b)return;show(b.dataset.view);if(b.dataset.jump){const target=$(b.dataset.jump);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x===b))}}});
+async function transact(fn){const before=JSON.stringify(db);try{await fn();save();render();if(!JSON.parse(before).accounts.length&&db.accounts.length){updateSaveIndicator('✅ Premier compte enregistré. Téléchargez une copie JSON pour le protéger.');document.getElementById('mcfBackupReminder').hidden=false}}catch(e){try{db=JSON.parse(before);render()}catch{}updateSaveIndicator('⚠️ Enregistrement non confirmé');await MCFDialog.alert(e.message)}}function option(el,accounts){const old=el.value;el.replaceChildren();for(const a of accounts){const o=document.createElement('option');o.value=a.id;o.textContent=a.name;el.append(o)}if([...el.options].some(o=>o.value===old))el.value=old}
 function current(a,confirmed=false){return a.opening+db.tx.filter(t=>t.account===a.id&&t.date>=a.start&&t.date<=today&&(!confirmed||t.checked)).reduce((sum,t)=>sum+(t.type==='income'||t.type==='transfer-in'?t.amount:-t.amount),0)}
 function accountCards(kind,target){const root=$(target);root.replaceChildren();const accounts=db.accounts.filter(a=>a.kind===kind);if(!accounts.length){root.append(h('p','Aucun compte enregistré pour le moment.'));return}for(const a of accounts){const box=h('div','','account');box.append(h('h3',a.name),h('p',(a.bank||'Banque non renseignée')+' · Argent disponible au départ : '+money(a.opening)+' (au '+a.start+')'));const bal=h('p','Argent disponible selon les mouvements enregistrés : '+money(current(a)));box.append(bal);const actions=h('div','','actions');actions.append(btn('✏️ Modifier',()=>transact(async()=>{const v=await MCFDialog.prompt('Nom du compte',a.name);if(v===null)return;if(!v.trim())throw Error('Nom obligatoire');a.name=v.trim();const n=await MCFDialog.prompt('Montant de départ (€)',a.opening);if(n!==null)a.opening=amount(n)})),btn('🗑️ Supprimer',()=>transact(async()=>{if(db.tx.some(t=>t.account===a.id)||db.schedules.some(s=>s.account===a.id||s.to===a.id))throw Error('Ce compte possède des opérations ou échéances. Supprimez-les avant.');if(await MCFDialog.confirm('Supprimer '+a.name+' ?'))db.accounts=db.accounts.filter(x=>x.id!==a.id)}),'danger'));box.append(actions);root.append(box)}}
 function nextMonth(m){let [y,mm]=m.split('-').map(Number);return mm===12?(y+1)+'-01':y+'-'+String(mm+1).padStart(2,'0')}
@@ -451,10 +488,27 @@ function renderCategories(){
  }
 }
 $('categoryForm').addEventListener('submit',async e=>{e.preventDefault();transact(async()=>{const v=form(e.target),label=v.label.trim();if(!label)throw Error('Indiquez un nom.');if(db.categories.some(c=>c.label.toLocaleLowerCase('fr')===label.toLocaleLowerCase('fr')&&c.parent===v.parent))throw Error('Cette catégorie existe déjà.');db.categories.push({id:uid(),label:label.slice(0,60),parent:v.parent||''});e.target.elements.label.value='';note('✅ Catégorie ajoutée.')})});
-$('export').onclick=async()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mes-comptes-sauvegarde-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!Array.isArray(v.accounts)||!Array.isArray(v.tx)||!Array.isArray(v.schedules))throw Error('Fichier incompatible');if(await MCFDialog.confirm('Remplacer les données actuelles par cette sauvegarde ?')){db=v;save();render();note('Sauvegarde restaurée')}}catch(err){await MCFDialog.alert(err.message)}e.target.value=''};$('reset').onclick=async()=>{const d=$('eraseDialog');$('erasePhrase').value='';$('eraseConfirm').disabled=true;d.showModal();$('erasePhrase').focus()};
+$('export').onclick=async()=>{registerVisibleCopy();const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mes-comptes-sauvegarde-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('import').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const v=JSON.parse(await f.text());if(!Array.isArray(v.accounts)||!Array.isArray(v.tx)||!Array.isArray(v.schedules))throw Error('Fichier incompatible');if(await MCFDialog.confirm('Remplacer les données actuelles par cette sauvegarde ?')){db=v;save();render();note('Sauvegarde restaurée')}}catch(err){await MCFDialog.alert(err.message)}e.target.value=''};$('reset').onclick=async()=>{const d=$('eraseDialog');$('erasePhrase').value='';$('eraseConfirm').disabled=true;d.showModal();$('erasePhrase').focus()};
 $('erasePhrase').addEventListener('input',async()=>{$('eraseConfirm').disabled=$('erasePhrase').value.trim()!=='SUPPRIMER'});
 $('eraseCancel').onclick=()=>$('eraseDialog').close();
-$('eraseConfirm').onclick=async()=>{if($('erasePhrase').value.trim()!=='SUPPRIMER')return;db=fresh();save();localStorage.removeItem('mcf-backups-v1');for(const key of Object.keys(localStorage)){if(key.startsWith('mcf-alert-threshold-'))localStorage.removeItem(key)}render();document.dispatchEvent(new Event('mcf-backups-cleared'));$('eraseDialog').close();note('Données et copies locales effacées')};
+$('eraseConfirm').onclick=async()=>{
+ if($('erasePhrase').value.trim()!=='SUPPRIMER')return;
+ try{
+  const appKeys=[...Object.keys(localStorage)].filter(key=>key===KEY||key===APP_APPEARANCE_KEY||key.startsWith('mcf-'));
+  for(const key of appKeys)localStorage.removeItem(key);
+  const remaining=appKeys.filter(key=>localStorage.getItem(key)!==null);
+  if(remaining.length)throw Error('Certaines données n’ont pas pu être supprimées : '+remaining.join(', '));
+  db=fresh();loadFailure=false;
+  document.dispatchEvent(new Event('mcf-backups-cleared'));
+  $('eraseDialog').close();
+  document.querySelectorAll('form').forEach(form=>form.reset());
+  document.dispatchEvent(new Event('mcf-all-data-erased'));
+  render();show('home');
+  updateSaveIndicator('✅ Toutes les données locales de Mes Comptes Faciles ont été effacées.');
+ }catch(e){
+  $('eraseDesc').textContent='⚠️ Suppression incomplète. '+e.message+' Ne commencez pas de nouveaux comptes avant vérification.';
+ }
+};
 for(const id of ['accountForm','savingForm'])$(id).elements.start.value=today;$('singleOperationForm').elements.date.value=today;$('scheduleForm').elements.start.value=String(new Date().getFullYear()+1)+'-01';$('schYear').value=String(new Date().getFullYear()+1);$('followYearChoice').value=String(new Date().getFullYear()+1);$('followMonthChoice').value='01';$('followMonth').value=$('followYearChoice').value+'-01';$('insightYear').value=String(new Date().getFullYear()+1);render();
 
 /* Réglages d'apparence : indépendants des données financières et des sauvegardes. */
@@ -521,10 +575,10 @@ const backupKey='mcf-backups-v1';
 const read=()=>{try{const x=JSON.parse(localStorage.getItem(backupKey)||'[]');return Array.isArray(x)?x:[]}catch{return []}};
 const status=document.getElementById('backupStatus');
 function draw(){const host=document.getElementById('backupHistory');host.replaceChildren();const list=read();const title=document.createElement('strong');title.textContent='Copies disponibles sur cet appareil : '+list.length;host.append(title);if(!list.length){const p=document.createElement('p');p.textContent='Aucune copie locale pour le moment.';host.append(p)}list.forEach((item,i)=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #59718a';const label=document.createElement('span');const date=new Date(item.date);label.textContent=Number.isFinite(date.getTime())?date.toLocaleString('fr-FR'): 'Copie '+(i+1);const button=document.createElement('button');button.type='button';button.textContent='Restaurer cette copie';button.addEventListener('click',async()=>{if(!await MCFDialog.confirm('Restaurer cette copie remplacera les données actuellement affichées. Téléchargez d’abord une sauvegarde JSON. Continuer ?'))return;try{const parsed=JSON.parse(item.data);if(!parsed||!Array.isArray(parsed.accounts)||!Array.isArray(parsed.tx)||!Array.isArray(parsed.schedules))throw Error('Copie invalide');localStorage.setItem(KEY,item.data);location.reload()}catch(e){status.textContent='Restauration impossible : '+e.message}});const del=document.createElement('button');del.type='button';del.textContent='Supprimer cette copie';del.className='danger';del.addEventListener('click',async()=>{const current=read();const target=current[i];if(!target)return;const answer=await MCFDialog.confirm('Supprimer uniquement cette sauvegarde du '+label.textContent+' ? Cette action est irréversible.',{danger:true});if(!answer)return;current.splice(i,1);localStorage.setItem(backupKey,JSON.stringify(current));status.textContent='Copie supprimée. Les autres sauvegardes et vos comptes sont conservés.';draw()});const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';actions.append(button,del);row.append(label,actions);host.append(row)})}
-function snapshot(){try{const list=read();list.unshift({date:new Date().toISOString(),data:JSON.stringify(db)});localStorage.setItem(backupKey,JSON.stringify(list.slice(0,7)));status.textContent='Copie créée sur cet appareil.';draw()}catch(e){status.textContent='Impossible de créer une copie locale : espace de stockage insuffisant ou bloqué.'}}
+function snapshot(){try{const list=read();const data=JSON.stringify(db);if(list[0]?.data===data){status.textContent='Vos informations sont déjà protégées par la dernière copie.';draw();return}list.unshift({date:new Date().toISOString(),data});localStorage.setItem(backupKey,JSON.stringify(list.slice(0,7)));status.textContent='Nouvelle copie enregistrée.';draw()}catch(e){status.textContent='Impossible de créer une copie locale : espace de stockage insuffisant ou bloqué.'}}
 document.getElementById('makeSnapshot').addEventListener('click',snapshot);
 document.getElementById('downloadSnapshot').addEventListener('click',async()=>{const a=document.getElementById('export');a.click();status.textContent='Téléchargement de la sauvegarde demandé.'});
-document.addEventListener('mcf-backups-cleared',async()=>{status.textContent='Les copies locales ont été effacées.';draw()});
+document.addEventListener('mcf-backups-cleared',async()=>{status.textContent='Les copies locales ont été effacées.';draw()});window.addEventListener('mcf-backups-changed',draw);
 draw();
 })();
 
@@ -545,5 +599,217 @@ window.MCFDialog=(()=>{let active=false;const el=document.getElementById('mcfCom
 function open({heading='Confirmation',message='',mode='confirm',initial='',placeholder='',danger=false,requiredText='',okText='Confirmer'}={}){if(active)return Promise.reject(new Error('Une fenêtre est déjà ouverte'));active=true;title.textContent=heading;text.textContent=message;const asks=mode==='prompt'||!!requiredText;input.hidden=!asks;label.hidden=!asks;input.value=mode==='prompt'?String(initial):'';input.placeholder=placeholder||requiredText;label.textContent=requiredText?'Pour confirmer, saisissez '+requiredText:'Votre réponse';cancel.hidden=mode==='alert';ok.textContent=okText;ok.className=danger?'mcf-dialog-danger':'mcf-dialog-primary';const valid=()=>!requiredText||input.value.trim()===requiredText;ok.disabled=!valid();input.oninput=()=>ok.disabled=!valid();return new Promise(resolve=>{let settled=false;function finish(value){if(settled)return;settled=true;el.close();cleanup();active=false;resolve(value)}function cleanup(){ok.removeEventListener('click',yes);cancel.removeEventListener('click',no);el.removeEventListener('cancel',escape)}function yes(){if(!valid())return;finish(mode==='prompt'?input.value:true)}function no(){finish(mode==='prompt'?null:false)}function escape(e){e.preventDefault();no()}ok.addEventListener('click',yes);cancel.addEventListener('click',no);el.addEventListener('cancel',escape);el.showModal();(asks?input:ok).focus()})}
 return {open,confirm:(message,options={})=>open({...options,message,mode:'confirm'}),prompt:(message,initial='',options={})=>open({...options,message,initial,mode:'prompt'}),alert:(message,options={})=>open({...options,message,mode:'alert',okText:'Fermer'})};})();
 </script>
-<script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Mode hors ligne indisponible',e)));}</script>
+<script>
+document.getElementById('mcfBackupNow').addEventListener('click',exportSafeCopy);
+if(loadFailure){updateSaveIndicator('⚠️ Impossible de lire les anciennes données. Ne saisissez rien avant récupération.');document.getElementById('mcfBackupNow').disabled=true}
+else{const hasData=db.accounts.length||db.tx.length||db.schedules.length;updateSaveIndicator(hasData?'✅ Données présentes sur cet appareil. Une copie JSON reste nécessaire.':'Aucune donnée saisie pour le moment. Une sauvegarde sera proposée dès le premier compte.');}
+</script>
+<style>
+#mcfWelcomeBackup{max-width:520px;width:calc(100% - 28px);border:2px solid #6fe2c6;border-radius:18px;background:#102d40;color:#fff;padding:24px;box-shadow:0 20px 60px #0009}
+#mcfWelcomeBackup::backdrop{background:#000b}
+#mcfWelcomeBackup h2{margin-top:0;color:#a7ffea}
+#mcfWelcomeBackup p{line-height:1.55}
+#mcfWelcomeBackup .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#mcfWelcomeBackup button{border:1px solid #80dcca;border-radius:10px;padding:12px 15px;cursor:pointer;font-weight:bold;background:#a7ffea;color:#092636}
+#mcfWelcomeBackup button.secondary{background:transparent;color:white}
+#mcfWelcomeBackup button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<dialog id="mcfWelcomeBackup" aria-labelledby="mcfWelcomeTitle" aria-describedby="mcfWelcomeText">
+<h2 id="mcfWelcomeTitle">🛡️ Protégez vos données</h2>
+<p id="mcfWelcomeText"></p>
+<p><strong>Une sauvegarde JSON est une copie indépendante de vos informations.</strong> Conservez-la dans un endroit sûr, idéalement distinct de votre appareil.</p>
+<div class="actions"><button id="mcfWelcomeExport" type="button">💾 Protéger mes données ailleurs</button><button id="mcfWelcomeLater" class="secondary" type="button">Me le rappeler plus tard</button></div>
+</dialog>
+<script>
+(()=>{
+ const modal=document.getElementById('mcfWelcomeBackup');
+ const title=document.getElementById('mcfWelcomeTitle');
+ const message=document.getElementById('mcfWelcomeText');
+ const firstKey='mcf-backup-welcome-v43';
+ const firstAccountKey='mcf-first-account-reminder-v43';
+ const show=(kind)=>{
+   if(loadFailure || modal.open)return;
+   if(kind==='first'){
+     title.textContent='💙 Bienvenue dans Mes Comptes Faciles';
+     message.textContent='Vos comptes et opérations sont conservés localement dans cet environnement. Si ses données sont effacées, elles peuvent être perdues. Nous vous conseillons de faire une sauvegarde dès vos premières saisies.';
+   }else{
+     title.textContent='🛡️ Votre premier compte est enregistré !';
+     message.textContent=JSON.parse(localStorage.getItem('mcf-backups-v1')||'[]').length?'Une copie de sécurité a été créée automatiquement sur cet appareil. Pour mieux vous protéger, vous pouvez aussi conserver une copie ailleurs.':'Votre compte est enregistré, mais aucune copie locale de sécurité n’a été confirmée. Utilisez les réglages pour protéger vos données.';
+   }
+   modal.dataset.kind=kind;
+   modal.showModal();
+ };
+ document.getElementById('mcfWelcomeLater').addEventListener('click',()=>modal.close());
+ document.getElementById('mcfWelcomeExport').addEventListener('click',()=>{
+   if(!db.accounts.length && !db.tx.length && !db.schedules.length){
+     modal.close();document.querySelector('[data-view="accounts"]')?.click();return;
+   }
+   modal.close();document.getElementById('mcfGuideOpen')?.click();
+ });
+ let previousAccounts=db.accounts.length;document.addEventListener('mcf-all-data-erased',()=>{previousAccounts=0});
+ const originalSave=save;
+ save=function(...args){
+   const result=originalSave.apply(this,args);
+   const current=db.accounts.length;
+   if(!loadFailure && previousAccounts===0 && current>0 && !localStorage.getItem(firstAccountKey)){
+     localStorage.setItem(firstAccountKey,'shown');
+     setTimeout(()=>show('account'),250);
+   }
+   previousAccounts=current;
+   return result;
+ };
+ if(!loadFailure && !localStorage.getItem(firstKey)){
+   localStorage.setItem(firstKey,'shown');
+   setTimeout(()=>show('first'),450);
+ }
+})();
+</script>
+
+<style>
+#mcfGuide{width:calc(100% - 24px);max-width:570px;border:2px solid #6fe2c6;border-radius:20px;background:#102b3e;color:#fff;padding:25px;box-shadow:0 20px 70px #000a}
+#mcfGuide::backdrop{background:#000b}
+#mcfGuide h2{color:#b9fff0;margin:0 0 15px;font-size:1.5rem}
+#mcfGuide p{line-height:1.6;font-size:1.07rem}
+#mcfGuide button{padding:13px 17px;border-radius:12px;border:1px solid #b9fff0;background:#b9fff0;color:#092636;font-weight:700;cursor:pointer;min-height:48px}
+#mcfGuide button.secondary{background:transparent;color:white}
+#mcfGuide .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#mcfGuide button:focus-visible,#mcfGuideOpen:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<dialog id="mcfGuide" aria-labelledby="mcfGuideTitle" aria-describedby="mcfGuideText">
+<h2 id="mcfGuideTitle">💙 Protéger mes données</h2>
+<p id="mcfGuideProgress" aria-live="polite"></p>
+<p id="mcfGuideText"></p>
+<div class="actions"><button id="mcfGuideNext" type="button">Continuer</button><button id="mcfGuideBack" class="secondary" type="button">Retour</button><button id="mcfGuideClose" class="secondary" type="button">Fermer</button></div>
+</dialog>
+<script>
+(()=>{
+ const guide=document.getElementById('mcfGuide');
+ const openBtn=document.createElement('button');openBtn.type='button';openBtn.id='mcfGuideOpen';openBtn.textContent='🛡️ Protéger mes données ailleurs (aide pas à pas)';
+ document.getElementById('mcfBackupReminder').append(openBtn);
+ const next=document.getElementById('mcfGuideNext'),back=document.getElementById('mcfGuideBack');
+ const progress=document.getElementById('mcfGuideProgress'),text=document.getElementById('mcfGuideText');
+ let step=0,requested=false;
+ const steps=[
+  'Nous allons vous aider à conserver une copie de vos comptes en dehors de l’application. C’est une protection supplémentaire si votre appareil tombe en panne ou si les données sont effacées.',
+  'Choisissez un endroit où retrouver facilement vos fichiers : par exemple votre dossier Documents, une clé USB personnelle ou un espace de sauvegarde que vous utilisez déjà. Évitez un ordinateur partagé.',
+  'Appuyez sur « Préparer ma copie ». Votre appareil vous proposera un téléchargement. Selon votre navigateur, le fichier ira dans Téléchargements ou vous pourrez choisir où le placer.',
+  'Ouvrez le dossier Téléchargements ou l’application Fichiers et recherchez un fichier commençant par « mes-comptes-securite- » et se terminant par « .json ». Ne le modifiez pas. Vous pourrez le réimporter depuis les réglages si nécessaire.',
+  'Avez-vous retrouvé le fichier ? Si oui, votre copie indépendante est prête. Sinon, revenez à l’étape précédente et vérifiez les téléchargements. Une copie locale dans l’application ne remplace pas ce fichier.'
+ ];
+ const draw=()=>{progress.textContent='Étape '+(step+1)+' sur '+steps.length;text.textContent=steps[step];back.hidden=step===0;next.textContent=step===2?'💾 Préparer ma copie':step===steps.length-1?'Terminer':'Continuer';};
+ openBtn.addEventListener('click',()=>{step=0;requested=false;draw();guide.showModal()});
+ back.addEventListener('click',()=>{if(step>0)step--;draw()});
+ next.addEventListener('click',()=>{
+  if(step===2){if(!db.accounts.length&&!db.tx.length&&!db.schedules.length){text.textContent='Commencez par créer un compte. Vous pourrez ensuite enregistrer une copie de vos informations.';return}exportSafeCopy();requested=true;}
+  if(step===steps.length-1){guide.close();return}
+  step++;draw();
+ });
+ document.getElementById('mcfGuideClose').addEventListener('click',()=>guide.close());
+})();
+</script>
+
+<style>
+#mcfRecovery{max-width:560px;width:calc(100% - 28px);border:2px solid #6fe2c6;border-radius:18px;padding:24px;background:#102b3e;color:#fff}
+#mcfRecovery::backdrop{background:#000b}
+#mcfRecovery h2{color:#b9fff0;margin-top:0}
+#mcfRecovery p{line-height:1.6}
+#mcfRecovery button,#mcfRecoverOpen{padding:12px 16px;min-height:46px;border-radius:12px;border:1px solid #86e5cd;background:#b9fff0;color:#092636;font-weight:700;cursor:pointer;margin:5px}
+#mcfRecovery button.secondary{background:transparent;color:white}
+#mcfRecovery button:focus-visible,#mcfRecoverOpen:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#mcfRecoveryChoices{display:grid;gap:10px}
+</style>
+<dialog id="mcfRecovery" aria-labelledby="mcfRecoveryTitle" aria-describedby="mcfRecoveryHelp">
+<h2 id="mcfRecoveryTitle">🔄 Retrouver mes comptes</h2>
+<p id="mcfRecoveryHelp">Choisissez comment retrouver vos informations. Nous vous accompagnons sans supprimer vos données immédiatement.</p>
+<div id="mcfRecoveryChoices"></div>
+<button class="secondary" id="mcfRecoveryBack" type="button" hidden>Retour</button>
+<button class="secondary" id="mcfRecoveryClose" type="button">Fermer</button>
+</dialog>
+<script>
+(()=>{
+ const dlg=document.getElementById('mcfRecovery'),choices=document.getElementById('mcfRecoveryChoices'),help=document.getElementById('mcfRecoveryHelp'),back=document.getElementById('mcfRecoveryBack');
+ const launch=document.createElement('button');launch.id='mcfRecoverOpen';launch.type='button';launch.textContent='🔄 Retrouver mes comptes (aide pas à pas)';
+ document.getElementById('backupHistory').before(launch);
+ function button(label,handler){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',handler);choices.append(b)}
+ function home(){choices.replaceChildren();back.hidden=true;help.textContent='Où se trouve votre copie ? Choisissez simplement une possibilité.';
+ button('🟢 Une copie est sur cet appareil',local);
+ button('🔵 J’ai enregistré un fichier ailleurs',external);
+ }
+ function local(){choices.replaceChildren();back.hidden=false;
+ const rows=[...document.querySelectorAll('#backupHistory button')].filter(x=>x.textContent==='Restaurer cette copie');
+ if(!rows.length){help.textContent='Aucune copie locale disponible ici. Si vous avez conservé un fichier, choisissez Retour puis la seconde possibilité.';return}
+ help.textContent='Choisissez une date. Attention : retrouver cette copie remplacera vos informations actuelles. Il est conseillé de les sauvegarder d’abord.';
+ rows.forEach((b,i)=>{const label=b.parentElement?.querySelector('span')?.textContent||'Copie '+(i+1);button('📅 '+label,()=>{dlg.close();b.click()})});
+ }
+ function external(){choices.replaceChildren();back.hidden=false;
+ help.textContent='Retrouvez votre fichier de sauvegarde dans Téléchargements, Documents, une clé USB ou l’application Fichiers. Il se termine généralement par .json. Restaurer ce fichier peut remplacer vos données actuelles.';
+ button('📂 Choisir mon fichier de sauvegarde',()=>{dlg.close();const input=document.getElementById('import');input.value='';input.click()});
+ }
+ launch.addEventListener('click',()=>{home();dlg.showModal()});
+ back.addEventListener('click',home);
+ document.getElementById('mcfRecoveryClose').addEventListener('click',()=>dlg.close());
+})();
+</script>
+
+<style>
+#mcfQuitButton{margin:12px 10px;padding:12px 16px;border:1px solid #7bdcca;border-radius:12px;background:#173d4e;color:white;font-weight:700;cursor:pointer}
+#mcfQuitDialog{width:calc(100% - 28px);max-width:520px;padding:24px;border:2px solid #79ddc9;border-radius:18px;background:#102c3c;color:white}
+#mcfQuitDialog::backdrop{background:#000b}
+#mcfQuitDialog h2{color:#b9fff0;margin-top:0}
+#mcfQuitDialog p{line-height:1.6}
+#mcfQuitDialog .actions{display:flex;flex-wrap:wrap;gap:10px}
+#mcfQuitDialog button{min-height:48px;padding:12px 15px;border-radius:12px;border:1px solid #91ead5;background:#b9fff0;color:#092636;font-weight:700;cursor:pointer}
+#mcfQuitDialog button.secondary{background:transparent;color:white}
+#mcfQuitDialog button:focus-visible,#mcfQuitButton:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+<dialog id="mcfQuitDialog" aria-labelledby="mcfQuitTitle" aria-describedby="mcfQuitMessage">
+<h2 id="mcfQuitTitle">💙 Avant de quitter</h2>
+<p id="mcfQuitMessage">Nous allons vérifier que vos informations sont enregistrées et qu'une copie locale est disponible. Vous pourrez ensuite fermer l'application.</p>
+<p id="mcfQuitResult" role="status" aria-live="polite"></p>
+<div class="actions"><button id="mcfQuitSave" type="button">🛡️ Enregistrer et quitter</button><button id="mcfQuitCancel" class="secondary" type="button">Continuer dans l'application</button></div>
+</dialog>
+<script>
+(()=>{
+ const button=document.createElement('button');button.type='button';button.id='mcfQuitButton';button.textContent='🚪 Fermer l’application';
+ document.getElementById('nav').append(button);
+ const dlg=document.getElementById('mcfQuitDialog'),result=document.getElementById('mcfQuitResult'),action=document.getElementById('mcfQuitSave');
+ button.addEventListener('click',()=>{result.textContent='';ready=false;action.disabled=false;action.textContent='🛡️ Enregistrer et quitter';dlg.showModal()});
+ document.getElementById('mcfQuitCancel').addEventListener('click',()=>dlg.close());
+ let ready=false;action.addEventListener('click',()=>{
+  if(ready){window.close();result.textContent='✅ Enregistrement confirmé. Si la fenêtre reste ouverte, fermez-la avec la croix du navigateur.';return}
+  try{
+   if(loadFailure)throw Error('Les anciennes données ne peuvent pas être lues. Ne fermez pas avant de les récupérer.');
+   save();
+   if(!registerVisibleCopy())throw Error('Impossible de confirmer la copie de sécurité. Essayez de protéger vos données depuis l’accueil.');
+   result.textContent='✅ Vos données et une copie locale sont enregistrées. Vous pouvez maintenant fermer cette fenêtre ou cet onglet.';
+   action.textContent='Fermer maintenant';ready=true;
+  }catch(e){result.textContent='⚠️ '+e.message;action.disabled=true}
+ });
+})();
+</script>
+
+<style>
+#mcfBackupSimple{border:1px solid #6edcc7;border-radius:16px;padding:18px;margin:14px 0;background:#153b48;color:white}
+#mcfBackupSimple button{min-height:46px;padding:12px 16px;border-radius:12px;background:#a9ffeb;color:#092838;border:0;font-weight:700;cursor:pointer;margin:6px 8px 6px 0}
+#mcfBackupSimple details{margin-top:14px}
+#mcfBackupSimple summary{cursor:pointer;font-weight:700;padding:9px 0}
+#mcfBackupSimple button:focus-visible{outline:3px solid white;outline-offset:3px}
+</style>
+<script>
+(()=>{
+ const history=document.getElementById('backupHistory');
+ const original=history.parentElement;
+ const box=document.createElement('div');box.id='mcfBackupSimple';
+ const heading=document.createElement('h3');heading.textContent='🛡️ Mes sauvegardes';box.append(heading);
+ const status=document.createElement('p');status.id='mcfBackupSimpleStatus';status.setAttribute('role','status');box.append(status);
+ const protect=document.createElement('button');protect.type='button';protect.textContent='💾 Protéger mes données';protect.addEventListener('click',()=>document.getElementById('mcfGuideOpen').click());box.append(protect);
+ const recover=document.getElementById('mcfRecoverOpen');recover.textContent='🔄 Retrouver mes comptes';box.append(recover);
+ const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Voir mes anciennes copies';details.append(summary);details.append(history);box.append(details);
+ original.insertBefore(box,original.firstChild);
+ for(const id of ['makeSnapshot','downloadSnapshot']){const b=document.getElementById(id);if(b)b.hidden=true}
+ const update=()=>{const n=JSON.parse(localStorage.getItem('mcf-backups-v1')||'[]').length;status.textContent=n?'✅ Vos informations sont enregistrées. '+n+' copie(s) disponible(s) sur cet appareil.':'Aucune copie locale pour le moment. Une copie sera créée dès votre premier compte.'};
+ window.addEventListener('mcf-backups-changed',update);document.addEventListener('mcf-backups-cleared',update);document.addEventListener('mcf-all-data-erased',update);update();
+})();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.warn)); }</script>
 </body></html>
